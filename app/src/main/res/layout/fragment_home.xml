@@ -1,0 +1,1074 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Top Bar -->
+    <LinearLayout
+        android:id="@+id/home_top_bar"
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:background="#D50060"
+        android:elevation="2dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp">
+
+        <!-- Profile Circle -->
+        <TextView
+            android:id="@+id/profile_initial"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/circle_bg"
+            android:gravity="center"
+            android:text="U"
+            android:textColor="#fff"
+            android:textSize="18sp" />
+
+        <!-- Name and Tap for Balance -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/user_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="User"
+                android:textColor="#fff"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/balance_button"
+                android:layout_width="wrap_content"
+                android:layout_height="28dp"
+                android:layout_marginTop="2dp"
+                android:background="@drawable/balance_button_bg"
+                android:minWidth="100dp"
+                android:paddingLeft="12dp"
+                android:paddingTop="0dp"
+                android:paddingRight="12dp"
+                android:paddingBottom="0dp"
+                android:text="\u09F3 Tap for Balance"
+                android:textAllCaps="false"
+                android:textColor="#D50060"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <!-- Trophy Icon -->
+        <ImageView
+            android:id="@+id/trophy_icon"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="10dp"
+            android:contentDescription="Trophy"
+            android:src="@drawable/trophy" />
+
+        <!-- Bird Icon -->
+        <ImageView
+            android:id="@+id/bird_icon"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="6dp"
+            android:contentDescription="Bird"
+            android:src="@drawable/bird" />
+    </LinearLayout>
+
+    <!-- Scrollable Content Area -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="70dp"
+        android:layout_marginBottom="0dp">
+        <LinearLayout
+            android:id="@+id/home_scroll_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="0dp"
+            android:paddingTop="0dp">
+
+            <!-- Services Section moved inside scrollable content -->
+            <LinearLayout
+                android:id="@+id/services_section"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="8dp"
+                android:background="#fff"
+                android:elevation="2dp"
+                android:orientation="vertical"
+                android:paddingLeft="8dp"
+                android:paddingTop="12dp"
+                android:paddingRight="8dp"
+                android:paddingBottom="12dp">
+
+                <GridLayout
+                    android:id="@+id/services_grid"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:alignmentMode="alignMargins"
+                    android:columnCount="4"
+                    android:rowCount="4"
+                    android:useDefaultMargins="true">
+                    <!-- Service items will be added dynamically in code -->
+                </GridLayout>
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btn_see_more"
+                    android:layout_width="70dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center_horizontal"
+                    android:background="@drawable/see_more_button_bg"
+                    android:drawableEnd="@drawable/ic_arrow_down"
+                    android:drawableRight="@drawable/ic_arrow_down"
+                    android:drawablePadding="0dp"
+                    android:paddingLeft="2dp"
+                    android:paddingTop="0dp"
+                    android:paddingRight="2dp"
+                    android:paddingBottom="0dp"
+                    android:text="See More"
+                    android:textAllCaps="false"
+                    android:textColor="#D50060"
+                    android:textSize="9sp" />
+
+            </LinearLayout>
+
+            <!-- Slideshow for advertisements -->
+            <androidx.viewpager2.widget.ViewPager2
+                android:id="@+id/advertise_slider"
+                android:layout_width="match_parent"
+                android:layout_height="90dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="4dp"
+                android:clipToPadding="false"
+                android:paddingLeft="8dp"
+                android:paddingRight="8dp"
+                android:background="@android:color/white"
+                android:elevation="2dp"
+                android:overScrollMode="never"
+                android:layout_gravity="center_horizontal"
+                android:clipChildren="false"
+                android:scaleType="centerCrop"
+                android:paddingTop="0dp"
+                android:paddingBottom="0dp" />
+
+            <LinearLayout
+                android:id="@+id/advertise_indicator"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="0dp"
+                android:layout_marginBottom="8dp" />
+
+
+            <!-- New Card Layout for Mybkash Section -->
+            <LinearLayout
+                android:id="@+id/my_bkash_container"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_card_white_rounded_simple"
+                android:orientation="vertical"
+                android:elevation="0dp">
+
+                <!-- Header part -->
+                <LinearLayout
+                    android:id="@+id/my_bkash_header"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="6dp"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:gravity="center_vertical">
+                    <TextView
+                        android:id="@+id/my_bkash_title"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="My bKash"
+                        android:textColor="#444"
+                        android:textSize="13sp" />
+                    <TextView
+                        android:id="@+id/my_bkash_edit"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Edit"
+                        android:textColor="#D50060"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <!-- Horizontal divider -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#EEEEEE" />
+
+                <!-- Content part -->
+                <LinearLayout
+                    android:id="@+id/my_bkash_content"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+                    <HorizontalScrollView
+                        android:id="@+id/my_bkash_horizontal_scroll"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:scrollbars="none">
+                        <LinearLayout
+                            android:id="@+id/my_bkash_horizontal_list"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+                            <!-- Add your horizontal items here -->
+                            <include layout="@layout/item_my_bkash_offer" />
+
+                            <!-- Large white card container below My Offers -->
+                            <LinearLayout
+                                android:layout_width="240dp"
+                                android:layout_height="140dp"
+                                android:background="@drawable/bg_my_bkash_white_card"
+                                android:orientation="vertical"
+                                android:layout_marginStart="4dp"
+                                android:layout_marginEnd="4dp"
+                                android:gravity="center"
+                                android:elevation="0dp">
+                                <GridLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:columnCount="3"
+                                    android:rowCount="2"
+                                    android:alignmentMode="alignMargins"
+                                    android:useDefaultMargins="false"
+                                    android:paddingTop="4dp"
+                                    android:paddingBottom="4dp">
+                                    <!-- 1st row -->
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_columnWeight="1"
+                                        android:orientation="vertical"
+                                        android:gravity="center"
+                                        android:layout_margin="0dp">
+                                        <ImageView
+                                            android:layout_width="36dp"
+                                            android:layout_height="36dp"
+                                            android:src="@drawable/ic_me"
+                                            android:contentDescription="Me" />
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:text="Me"
+                                            android:textColor="#444"
+                                            android:textSize="11sp"
+                                            android:layout_marginTop="2dp"
+                                            android:gravity="center"
+                                            android:maxLines="1"
+                                            android:ellipsize="end" />
+                                    </LinearLayout>
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_columnWeight="1"
+                                        android:orientation="vertical"
+                                        android:gravity="center"
+                                        android:layout_margin="0dp">
+                                        <ImageView
+                                            android:layout_width="36dp"
+                                            android:layout_height="36dp"
+                                            android:src="@drawable/ic_add"
+                                            android:contentDescription="Add" />
+                                    </LinearLayout>
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_columnWeight="1"
+                                        android:orientation="vertical"
+                                        android:gravity="center"
+                                        android:layout_margin="0dp">
+                                        <ImageView
+                                            android:layout_width="36dp"
+                                            android:layout_height="36dp"
+                                            android:src="@drawable/ic_add"
+                                            android:contentDescription="Add" />
+                                    </LinearLayout>
+                                    <!-- 2nd row -->
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_columnWeight="1"
+                                        android:orientation="vertical"
+                                        android:gravity="center"
+                                        android:layout_margin="0dp">
+                                        <ImageView
+                                            android:layout_width="36dp"
+                                            android:layout_height="36dp"
+                                            android:src="@drawable/ic_bundle"
+                                            android:contentDescription="bKash Bundle" />
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:text="bKash Bundle"
+                                            android:textColor="#444"
+                                            android:textSize="11sp"
+                                            android:layout_marginTop="2dp"
+                                            android:gravity="center"
+                                            android:maxLines="1"
+                                            android:ellipsize="end" />
+                                    </LinearLayout>
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_columnWeight="1"
+                                        android:orientation="vertical"
+                                        android:gravity="center"
+                                        android:layout_margin="0dp">
+                                        <ImageView
+                                            android:layout_width="36dp"
+                                            android:layout_height="36dp"
+                                            android:src="@drawable/ic_saved_bills"
+                                            android:contentDescription="Saved Bills" />
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:text="Saved Bills"
+                                            android:textColor="#444"
+                                            android:textSize="11sp"
+                                            android:layout_marginTop="2dp"
+                                            android:gravity="center"
+                                            android:maxLines="1"
+                                            android:ellipsize="end" />
+                                    </LinearLayout>
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_columnWeight="1"
+                                        android:orientation="vertical"
+                                        android:gravity="center"
+                                        android:layout_margin="0dp">
+                                        <ImageView
+                                            android:layout_width="36dp"
+                                            android:layout_height="36dp"
+                                            android:src="@drawable/ic_priyo_number"
+                                            android:contentDescription="Priyo Number" />
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:text="Priyo Number"
+                                            android:textColor="#444"
+                                            android:textSize="11sp"
+                                            android:layout_marginTop="2dp"
+                                            android:gravity="center"
+                                            android:maxLines="1"
+                                            android:ellipsize="end" />
+                                    </LinearLayout>
+                                </GridLayout>
+                            </LinearLayout>
+
+                            <!--  Add new things here-->
+
+                            <!-- Yellow marked vertical container with 2 cards -->
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:layout_marginStart="8dp"
+                                android:layout_marginEnd="8dp"
+                                android:layout_marginTop="0dp"
+                                android:layout_marginBottom="0dp">
+
+                                <!-- Card 1: For any query or help -->
+                                <LinearLayout
+                                    android:layout_width="220dp"
+                                    android:layout_height="65dp"
+                                    android:orientation="horizontal"
+                                    android:background="@drawable/bg_card_white_rounded_simple"
+                                    android:gravity="center_vertical"
+                                    android:layout_marginBottom="4dp"
+                                    android:padding="5dp"
+                                    android:elevation="0dp">
+                                    <ImageView
+                                        android:layout_width="40dp"
+                                        android:layout_height="40dp"
+                                        android:src="@drawable/ic_help"
+                                        android:background="@drawable/bg_circle_light"
+                                        android:layout_marginEnd="10dp"
+                                        android:contentDescription="Query Help" />
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:orientation="vertical">
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:text="For any query or help"
+                                            android:textColor="#222"
+                                            android:textSize="15sp"
+                                            android:textStyle="bold" />
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:text="Tap to reach out"
+                                            android:textColor="#888"
+                                            android:textSize="13sp" />
+                                    </LinearLayout>
+                                </LinearLayout>
+
+                                <!-- Card 2: What's New! -->
+                                <LinearLayout
+                                    android:layout_width="220dp"
+                                    android:layout_height="65dp"
+                                    android:orientation="horizontal"
+                                    android:background="@drawable/bg_card_white_rounded_simple"
+                                    android:gravity="center_vertical"
+                                    android:padding="5dp"
+                                    android:elevation="0dp">
+                                    <ImageView
+                                        android:layout_width="40dp"
+                                        android:layout_height="40dp"
+                                        android:src="@drawable/ic_new"
+                                        android:background="@drawable/bg_circle_light"
+                                        android:layout_marginEnd="10dp"
+                                        android:contentDescription="What's New" />
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:orientation="vertical">
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:text="What's New!"
+                                            android:textColor="#222"
+                                            android:textSize="15sp"
+                                            android:textStyle="bold" />
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:text="In the bKash App!"
+                                            android:textColor="#888"
+                                            android:textSize="13sp" />
+                                    </LinearLayout>
+                                </LinearLayout>
+                            </LinearLayout>
+
+                        </LinearLayout>
+                    </HorizontalScrollView>
+                </LinearLayout>
+            </LinearLayout>
+
+
+            <!-- New Card Layout for Bundle Section -->
+            <LinearLayout
+                android:id="@+id/bundle_card_container"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_card_white_rounded_simple"
+                android:orientation="vertical"
+                android:elevation="0dp">
+
+                <!-- Header part -->
+                <LinearLayout
+                    android:id="@+id/bundle_card_header"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="6dp"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:gravity="center_vertical">
+                    <TextView
+                        android:id="@+id/bundle_card_title"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="bKash Bundle"
+                        android:textColor="#444"
+                        android:textSize="13sp" />
+                    <TextView
+                        android:id="@+id/bundle_card_see_all"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="See All"
+                        android:textColor="#D50060"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <!-- Horizontal divider -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#EEEEEE" />
+
+                <!-- Content part -->
+                <LinearLayout
+                    android:id="@+id/bundle_card_content"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <HorizontalScrollView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:scrollbars="none">
+                        <LinearLayout
+                            android:id="@+id/bundle_horizontal_list"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+                            <!-- 3 items: itm1 to itm3 -->
+                            <LinearLayout
+                                android:layout_width="270dp"
+                                android:layout_height="140dp"
+                                android:orientation="vertical"
+                                android:gravity="center"
+                                android:layout_marginEnd="8dp">
+                                <ImageView
+                                    android:layout_width="270dp"
+                                    android:layout_height="140dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/bundle1"
+                                    android:scaleType="centerInside" />
+                            </LinearLayout>
+                            <LinearLayout
+                                android:layout_width="270dp"
+                                android:layout_height="140dp"
+                                android:orientation="vertical"
+                                android:gravity="center"
+                                android:layout_marginEnd="8dp">
+                                <ImageView
+                                    android:layout_width="270dp"
+                                    android:layout_height="140dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/bundle2"
+                                    android:scaleType="centerInside" />
+                            </LinearLayout>
+                            <LinearLayout
+                                android:layout_width="270dp"
+                                android:layout_height="140dp"
+                                android:orientation="vertical"
+                                android:gravity="center"
+                                android:layout_marginEnd="8dp">
+                                <ImageView
+                                    android:layout_width="270dp"
+                                    android:layout_height="140dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/bundle3"
+                                    android:scaleType="centerInside" />
+                            </LinearLayout>
+
+                        </LinearLayout>
+                    </HorizontalScrollView>
+
+                </LinearLayout>
+            </LinearLayout>
+
+
+            <!-- New Card Layout for Suggestions Section -->
+            <LinearLayout
+                android:id="@+id/suggestions_container"
+                android:layout_width="match_parent"
+                android:layout_height="140dp"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_card_white_rounded_simple"
+                android:orientation="vertical"
+                android:elevation="0dp">
+
+                <!-- Header part -->
+                <LinearLayout
+                    android:id="@+id/suggestions_header"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="6dp"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:gravity="center_vertical">
+                    <TextView
+                        android:id="@+id/suggestions_title"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Suggestions"
+                        android:textColor="#444"
+                        android:textSize="13sp" />
+                    <TextView
+                        android:id="@+id/suggestions_see_all"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="See All"
+                        android:textColor="#D50060"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <!-- Horizontal divider -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#EEEEEE" />
+
+                <!-- Content part -->
+                <LinearLayout
+                    android:id="@+id/suggestions_content"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <HorizontalScrollView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:scrollbars="none">
+                        <LinearLayout
+                            android:id="@+id/suggestions_horizontal_list"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+                            <!-- 7 items: itm1 to itm7 -->
+                            <LinearLayout
+                                android:layout_width="90dp"
+                                android:layout_height="120dp"
+                                android:orientation="vertical"
+                                android:gravity="center"
+                                android:layout_marginEnd="8dp">
+                                <ImageView
+                                    android:layout_width="56dp"
+                                    android:layout_height="56dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/gamestar"
+                                    android:scaleType="centerInside" />
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="8dp"
+                                    android:text="Gamestar"
+                                    android:textColor="#222"
+                                    android:textSize="13sp"
+                                    android:gravity="center" />
+                            </LinearLayout>
+                            <LinearLayout
+                                android:layout_width="90dp"
+                                android:layout_height="120dp"
+                                android:orientation="vertical"
+                                android:gravity="center"
+                                android:layout_marginEnd="8dp">
+                                <ImageView
+                                    android:layout_width="56dp"
+                                    android:layout_height="56dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/medha"
+                                    android:scaleType="centerInside" />
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="8dp"
+                                    android:text="Medha"
+                                    android:textColor="#222"
+                                    android:textSize="13sp"
+                                    android:gravity="center" />
+                            </LinearLayout>
+                            <LinearLayout
+                                android:layout_width="90dp"
+                                android:layout_height="120dp"
+                                android:orientation="vertical"
+                                android:gravity="center"
+                                android:layout_marginEnd="8dp">
+                                <ImageView
+                                    android:layout_width="56dp"
+                                    android:layout_height="56dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/quiz_giri"
+                                    android:scaleType="centerInside" />
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="8dp"
+                                    android:text="Quizgiri"
+                                    android:textColor="#222"
+                                    android:textSize="13sp"
+                                    android:gravity="center" />
+                            </LinearLayout>
+                            <LinearLayout
+                                android:layout_width="90dp"
+                                android:layout_height="120dp"
+                                android:orientation="vertical"
+                                android:gravity="center"
+                                android:layout_marginEnd="8dp">
+                                <ImageView
+                                    android:layout_width="56dp"
+                                    android:layout_height="56dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/quizmaster"
+                                    android:scaleType="centerInside" />
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="8dp"
+                                    android:text="Quizmaster"
+                                    android:textColor="#222"
+                                    android:textSize="13sp"
+                                    android:gravity="center" />
+                            </LinearLayout>
+                            <LinearLayout
+                                android:layout_width="90dp"
+                                android:layout_height="120dp"
+                                android:orientation="vertical"
+                                android:gravity="center"
+                                android:layout_marginEnd="8dp">
+                                <ImageView
+                                    android:layout_width="56dp"
+                                    android:layout_height="56dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/shikho"
+                                    android:scaleType="centerInside" />
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="8dp"
+                                    android:text="Shikho"
+                                    android:textColor="#222"
+                                    android:textSize="13sp"
+                                    android:gravity="center" />
+                            </LinearLayout>
+                            <LinearLayout
+                                android:layout_width="120dp"
+                                android:layout_height="120dp"
+                                android:orientation="vertical"
+                                android:gravity="center"
+                                android:layout_marginEnd="8dp">
+                                <ImageView
+                                    android:layout_width="56dp"
+                                    android:layout_height="56dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/nagorik_games"
+                                    android:scaleType="centerInside" />
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="8dp"
+                                    android:text="Nagorik Games"
+                                    android:textColor="#222"
+                                    android:textSize="13sp"
+                                    android:gravity="center" />
+                            </LinearLayout>
+                            <LinearLayout
+                                android:layout_width="130dp"
+                                android:layout_height="120dp"
+                                android:orientation="vertical"
+                                android:gravity="center"
+                                android:layout_marginEnd="8dp">
+                                <ImageView
+                                    android:layout_width="56dp"
+                                    android:layout_height="56dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/minute_school"
+                                    android:scaleType="centerInside" />
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="8dp"
+                                    android:text="10 Minute School"
+                                    android:textColor="#222"
+                                    android:textSize="13sp"
+                                    android:gravity="center" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </HorizontalScrollView>
+
+                </LinearLayout>
+            </LinearLayout>
+
+
+            <!-- New Card Layout for Offers Section -->
+            <LinearLayout
+                android:id="@+id/offers_container"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_card_white_rounded_simple"
+                android:orientation="vertical"
+                android:elevation="0dp">
+
+                <!-- Header part -->
+                <LinearLayout
+                    android:id="@+id/offers_header"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="6dp"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:gravity="center_vertical">
+                    <TextView
+                        android:id="@+id/offers_title"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Offers"
+                        android:textColor="#444"
+                        android:textSize="13sp" />
+                    <TextView
+                        android:id="@+id/offers_see_all"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="See All"
+                        android:textColor="#D50060"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <!-- Horizontal divider -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#EEEEEE" />
+
+                <!-- Content part -->
+                <LinearLayout
+                    android:id="@+id/offers_content"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <HorizontalScrollView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:scrollbars="none">
+                        <LinearLayout
+                            android:id="@+id/offers_horizontal_list"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+                            <!-- 4 items: itm1 to itm4 -->
+                            <LinearLayout
+                                android:layout_width="140dp"
+                                android:layout_height="140dp"
+                                android:orientation="vertical"
+                                android:gravity="center"
+                                android:layout_marginEnd="8dp">
+                                <ImageView
+                                    android:layout_width="140dp"
+                                    android:layout_height="140dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/offer1"
+                                    android:scaleType="centerInside" />
+                            </LinearLayout>
+                            <LinearLayout
+                                android:layout_width="140dp"
+                                android:layout_height="140dp"
+                                android:orientation="vertical"
+                                android:gravity="center"
+                                android:layout_marginEnd="8dp">
+                                <ImageView
+                                    android:layout_width="140dp"
+                                    android:layout_height="140dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/offer2"
+                                    android:scaleType="centerInside" />
+                            </LinearLayout>
+                            <LinearLayout
+                                android:layout_width="140dp"
+                                android:layout_height="140dp"
+                                android:orientation="vertical"
+                                android:gravity="center"
+                                android:layout_marginEnd="8dp">
+                                <ImageView
+                                    android:layout_width="140dp"
+                                    android:layout_height="140dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/offer3"
+                                    android:scaleType="centerInside" />
+                            </LinearLayout>
+                            <LinearLayout
+                                android:layout_width="140dp"
+                                android:layout_height="140dp"
+                                android:orientation="vertical"
+                                android:gravity="center"
+                                android:layout_marginEnd="8dp">
+                                <ImageView
+                                    android:layout_width="140dp"
+                                    android:layout_height="140dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/offer4"
+                                    android:scaleType="centerInside" />
+                            </LinearLayout>
+
+                        </LinearLayout>
+                    </HorizontalScrollView>
+
+                </LinearLayout>
+            </LinearLayout>
+
+
+            <!-- New Card Layout for More Services Section -->
+            <LinearLayout
+                android:id="@+id/more_services_container"
+                android:layout_width="match_parent"
+                android:layout_height="210dp"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_card_white_rounded_simple"
+                android:orientation="vertical"
+                android:elevation="0dp">
+
+                <!-- Header part -->
+                <LinearLayout
+                    android:id="@+id/more_services_header"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="6dp"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:gravity="center_vertical">
+                    <TextView
+                        android:id="@+id/more_services_title"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="More Services"
+                        android:textColor="#444"
+                        android:textSize="13sp" />
+                    <TextView
+                        android:id="@+id/more_services_see_all"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="See All"
+                        android:textColor="#D50060"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <!-- Horizontal divider -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#EEEEEE" />
+
+                <!-- Content part -->
+                <LinearLayout
+                    android:id="@+id/more_services_content"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:padding="0dp">
+
+                    <androidx.viewpager2.widget.ViewPager2
+                        android:id="@+id/more_services_viewpager"
+                        android:layout_width="match_parent"
+                        android:layout_height="160dp"
+                        android:layout_gravity="center_horizontal"
+                        android:clipToPadding="false"
+                        android:overScrollMode="never"
+                        android:paddingTop="6dp"
+                        android:paddingBottom="0dp"
+                        android:background="@android:color/transparent" />
+
+                    <LinearLayout
+                        android:id="@+id/more_services_indicator"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginBottom="0dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+
+            <!-- New Card Layout for Dps Section -->
+            <LinearLayout
+                android:id="@+id/dps_container"
+                android:layout_width="match_parent"
+                android:layout_height="360dp"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_card_white_rounded_simple"
+                android:orientation="vertical"
+                android:elevation="0dp"
+                android:gravity="center_horizontal">
+
+                <ImageView
+                    android:id="@+id/dps_image"
+                    android:layout_width="220dp"
+                    android:layout_height="220dp"
+                    android:layout_gravity="center_horizontal"
+                    android:scaleType="fitCenter"
+                    android:paddingTop="10dp"
+                    android:src="@drawable/dps1" />
+
+                <TextView
+                    android:id="@+id/dps_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="Open DPS Now!"
+                    android:textColor="#222"
+                    android:textSize="17sp"
+                    android:textStyle="bold"
+                    android:gravity="center" />
+
+                <TextView
+                    android:id="@+id/dps_subtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Start From ৳250, no paper needed"
+                    android:textColor="#666"
+                    android:textSize="13sp"
+                    android:gravity="center" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/dps_open_btn"
+                    android:layout_width="120dp"
+                    android:layout_height="35dp"
+                    android:layout_marginTop="24dp"
+                    android:background="@drawable/see_more_button_bg"
+                    android:text="Open DPS Now"
+                    android:textAllCaps="false"
+                    android:textColor="#D50060"
+                    android:textSize="14sp"
+                    android:gravity="center" />
+            </LinearLayout>
+
+
+            <!-- Add your scrollable content here -->
+        </LinearLayout>
+    </ScrollView>
+
+</FrameLayout>

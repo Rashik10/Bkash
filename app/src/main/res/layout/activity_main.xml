@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FAFAFA"
+    tools:context=".MainActivity">
+
+    <!-- Bangla Button -->
+    <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnBangla"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/bangla_button_bg"
+            android:drawablePadding="8dp"
+            android:gravity="center"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:stateListAnimator="@null"
+            android:text="বাংলা"
+            android:textColor="@color/magenta"
+            android:focusable="false"
+            android:focusableInTouchMode="false"
+            android:backgroundTintMode="src_in"
+            android:backgroundTint="@null"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- QR Code Icon -->
+    <ImageView
+        android:id="@+id/qrCodeIcon"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:src="@drawable/qr_code_logo"
+        android:contentDescription="QR Code"
+        app:layout_constraintTop_toTopOf="@+id/btnBangla"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="64dp"
+        android:layout_marginEnd="32dp"/>
+
+    <!-- Main Logo -->
+    <ImageView
+        android:id="@+id/mainLogo"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_marginStart="32dp"
+        android:layout_marginTop="80dp"
+        android:contentDescription="Main Logo"
+        android:src="@drawable/main_logo"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Log In Title -->
+    <TextView
+        android:id="@+id/tvLoginTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Log In"
+        android:textStyle="bold"
+        android:textSize="32sp"
+        android:textColor="#333333"
+        app:layout_constraintTop_toBottomOf="@+id/mainLogo"
+        app:layout_constraintStart_toStartOf="@+id/mainLogo"
+        android:layout_marginTop="16dp"/>
+
+    <!-- Subtitle -->
+    <TextView
+        android:id="@+id/tvLoginSubtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="to your bKash account"
+        android:textSize="20sp"
+        android:textColor="#666666"
+        app:layout_constraintTop_toBottomOf="@+id/tvLoginTitle"
+        app:layout_constraintStart_toStartOf="@+id/tvLoginTitle"
+        android:layout_marginTop="4dp"/>
+
+    <!-- Account Number Label -->
+    <TextView
+        android:id="@+id/tvAccountLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Account Number"
+        android:textStyle="bold"
+        android:textColor="#888888"
+        android:textSize="18sp"
+        app:layout_constraintTop_toBottomOf="@+id/tvLoginSubtitle"
+        app:layout_constraintStart_toStartOf="@+id/tvLoginSubtitle"
+        android:layout_marginTop="32dp"/>
+
+    <!-- Account Number Input -->
+    <EditText
+        android:id="@+id/etAccountNumber"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="32dp"
+        android:background="@android:color/transparent"
+        android:hint="01XXXXXXXXX"
+        android:inputType="phone"
+        android:maxLength="11"
+        android:textColor="#222222"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@+id/tvAccountLabel"
+        app:layout_constraintTop_toBottomOf="@+id/tvAccountLabel" />
+
+    <!-- Divider -->
+    <View
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:background="#EEEEEE"
+        app:layout_constraintTop_toBottomOf="@+id/etAccountNumber"
+        app:layout_constraintStart_toStartOf="@+id/etAccountNumber"
+        app:layout_constraintEnd_toEndOf="@+id/etAccountNumber"
+        android:layout_marginTop="8dp"/>
+
+    <!-- bKash PIN Label -->
+    <TextView
+        android:id="@+id/tvPinLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="bKash PIN"
+        android:textStyle="bold"
+        android:textColor="#888888"
+        android:textSize="18sp"
+        app:layout_constraintTop_toBottomOf="@+id/etAccountNumber"
+        app:layout_constraintStart_toStartOf="@+id/etAccountNumber"
+        android:layout_marginTop="24dp"/>
+
+    <!-- PIN Input and Fingerprint Icon Row -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/constraintLayout"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="32dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@+id/tvPinLabel"
+        app:layout_constraintTop_toBottomOf="@+id/tvPinLabel">
+
+        <EditText
+            android:id="@+id/etPin"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:background="@android:color/transparent"
+            android:hint="Enter bKash PIN"
+            android:inputType="numberPassword"
+            android:maxLength="5"
+            android:textColor="#222222"
+            android:textSize="22sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/ivFingerprint"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/ivFingerprint"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:contentDescription="Fingerprint"
+            android:src="@drawable/fingerprint_logo"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Forgot PIN -->
+
+    <!-- Custom Keypad -->
+
+    <TextView
+        android:id="@+id/tvForgotPin"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center_horizontal"
+        android:text="Forgot PIN? Try PIN Reset"
+        android:textColor="@color/magenta"
+        android:textSize="18sp"
+        app:layout_constraintStart_toStartOf="@+id/constraintLayout"
+        app:layout_constraintTop_toBottomOf="@+id/constraintLayout" />
+
+    <include
+        android:id="@+id/customKeypad"
+        layout="@layout/keypad_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        app:layout_constraintBottom_toBottomOf="parent"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
